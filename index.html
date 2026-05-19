@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DTOP BIKE - El Único Superior | Bicicletas BMX en Santiago de Cuba</title>
+    <link rel="icon" type="image/png" href="logo.png">
+    <style>
+        /* ESTILOS GENERALES - MINIMALISTA, PREMIUM Y DEPORTIVO */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #0d0d0d;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        /* HEADER / NAV - OPTIMIZACIÓN DE ESPACIADO PROFESIONAL */
+        header {
+            padding: 10px 0;
+            border-bottom: 1px solid #1a1a1a;
+            background-color: rgba(13, 13, 13, 0.95);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-img {
+            height: 75px; 
+            width: auto;
+            object-fit: contain;
+            filter: drop-shadow(0px 2px 8px rgba(255, 255, 255, 0.1)); 
+            transition: transform 0.3s ease;
+        }
+
+        .logo-img:hover {
+            transform: scale(1.05);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 35px; 
+        }
+
+        .nav-links a {
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 600;
+            color: #aaaaaa;
+            transition: color 0.3s, letter-spacing 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #ffffff;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            padding: 140px 0 120px 0;
+            text-align: center;
+            background: radial-gradient(circle at center, #1a1a1a 0%, #0d0d0d 100%);
+            border-bottom: 1px solid #141414;
+        }
+
+        .hero h1 {
+            font-size: 52px;
+            font-weight: 900;
+            margin-bottom: 25px;
+            letter-spacing: -1px;
+            line-height: 1.15;
+            background: linear-gradient(180deg, #ffffff 0%, #aaaaaa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 19px;
+            color: #888888;
+            max-width: 650px;
+            margin: 0 auto 45px auto;
+            font-weight: 400;
+        }
+
+        .hero-action-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn-cta {
+            display: inline-block;
+            background-color: #25d366; 
+            color: #fff;
+            padding: 16px 35px;
+            border-radius: 6px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-size: 13px;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.2);
+            transition: transform 0.3s, background-color 0.3s, box-shadow 0.3s;
+            border: 2px solid #25d366;
+        }
+
+        .btn-cta:hover {
+            transform: translateY(-3px);
+            background-color: #20ba5a;
+            border-color: #20ba5a;
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+        }
+
+        .btn-catalog {
+            display: inline-block;
+            background-color: transparent;
+            color: #ffffff;
+            padding: 16px 35px;
+            border-radius: 6px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-size: 13px;
+            border: 2px solid #ffffff;
+            transition: transform 0.3s, background-color 0.3s, color 0.3s;
+        }
+
+        .btn-catalog:hover {
+            transform: translateY(-3px);
+            background-color: #ffffff;
+            color: #0d0d0d;
+        }
+
+        /* SECCIÓN DE TRES PILARES DE CALIDAD */
+        .features {
+            padding: 90px 0;
+            background-color: #111111;
+            border-bottom: 1px solid #1a1a1a;
+        }
+
+        .grid-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            text-align: center;
+        }
+
+        .feature-card {
+            padding: 30px 20px;
+            background-color: #0d0d0d;
+            border: 1px solid #1a1a1a;
+            border-radius: 8px;
+            transition: border-color 0.3s;
+        }
+
+        .feature-card:hover {
+            border-color: #333333;
+        }
+
+        .feature-icon {
+            font-size: 36px;
+            margin-bottom: 20px;
+            display: inline-block;
+            background: linear-gradient(135deg, #ffffff, #555555);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .feature-card h3 {
+            font-size: 20px;
+            margin-bottom: 12px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .feature-card p {
+            color: #777777;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* SECCIÓN DE EXHIBICIÓN / NUESTRAS CREACIONES */
+        .gallery-section {
+            padding: 100px 0;
+            background-color: #0d0d0d;
+        }
+
+        .gallery-section h2 {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 10px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .gallery-section p.subtitle {
+            text-align: center;
+            color: #666666;
+            margin-bottom: 50px;
+            font-size: 16px;
+        }
+
+        .grid-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+        }
+
+        .gallery-item {
+            overflow: hidden;
+            border-radius: 8px;
+            border: 1px solid #1a1a1a;
+            background-color: #111111;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            border-color: #333333;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            display: block;
+            filter: grayscale(20%);
+            transition: filter 0.3s;
+        }
+
+        .gallery-item:last-of-type img {
+            object-fit: contain;
+            padding: 15px;
+            background-color: #111111;
+        }
+
+        .gallery-item:hover img {
+            filter: grayscale(0%);
+        }
+
+        .gallery-item-info {
+            padding: 20px;
+        }
+
+        .gallery-item-info h4 {
+            font-size: 19px;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .gallery-item-info p {
+            color: #777777;
+            font-size: 14px;
+        }
+
+        /* PROPUESTA DE VALOR */
+        .about {
+            padding: 100px 0;
+            background-color: #111111;
+            border-top: 1px solid #1a1a1a;
+        }
+
+        .about-content {
+            max-width: 850px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .about h2 {
+            font-size: 36px;
+            margin-bottom: 25px;
+            font-weight: 800;
+        }
+
+        .about p {
+            color: #aaaaaa;
+            margin-bottom: 35px;
+            font-size: 17px;
+            line-height: 1.8;
+        }
+
+        /* FOOTER */
+        footer {
+            padding: 60px 0;
+            background-color: #050505;
+            text-align: center;
+            border-top: 1px solid #111111;
+        }
+
+        .footer-socials {
+            margin-bottom: 35px;
+        }
+
+        .footer-socials a {
+            margin: 0 20px;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 600;
+            color: #666666;
+            transition: color 0.3s;
+        }
+
+        .footer-socials a:hover {
+            color: #ffffff;
+        }
+
+        footer p {
+            font-size: 12px;
+            color: #444444;
+            letter-spacing: 0.5px;
+        }
+
+        /* RESPONSIVO */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 36px; }
+            .hero p { font-size: 16px; }
+            .hero-action-container { flex-direction: column; gap: 15px; width: 100%; max-width: 300px; margin: 0 auto; }
+            .nav-container { flex-direction: column; gap: 20px; }
+            .nav-links { gap: 20px; justify-content: center; width: 100%; flex-wrap: wrap; }
+            .nav-links a { font-size: 12px; }
+            .grid-gallery { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav-container">
+            <div class="logo-container">
+                <img src="logo.png" alt="DTOP BIKE" class="logo-img">
+            </div>
+            <nav class="nav-links">
+                <a href="#calidad">Calidad</a>
+                <a href="#trabajos">Creaciones</a>
+                <a href="catalogo.html">Catálogo</a>
+                <a href="#nosotros">Nosotros</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>El Regalo Perfecto No Se Compra,<br>Se Diseña a Medida</h1>
+            <p>En DTOP BIKE transformamos piezas de 20 pulgadas en obras de arte exclusivas y de rendimiento superior para tus hijos. Confianza, seguridad y exclusividad bajo el sello del único superior.</p>
+            
+            <div class="hero-action-container">
+                <a href="https://wa.me/message/SICKLXDCJEUYC1" class="btn-cta" target="_blank">Encargar por WhatsApp</a>
+                <a href="catalogo.html" class="btn-catalog">Ver Catálogo Disponible</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="calidad" class="features">
+        <div class="container">
+            <div class="grid-features">
+                <div class="feature-card">
+                    <div class="feature-icon">🎨</div>
+                    <h3>Pintura Premium</h3>
+                    <p>Acabados perfectos con colores sólidos, limpios y con técnicas profesionales de alta gama.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">✨</div>
+                    <h3>Laca y Barniz</h3>
+                    <p>Protección extrema contra impactos y un brillo superior que garantiza la máxima durabilidad del diseño.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚙️</div>
+                    <h3>Piezas de Calidad</h3>
+                    <p>Componentes mecánicos seleccionados rigurosamente para ofrecer un rendimiento óptimo y total seguridad.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="trabajos" class="gallery-section">
+        <div class="container">
+            <h2>Nuestras Creaciones</h2>
+            <p class="subtitle">Exhibición de proyectos icónicos bajo el estándar de "The One Top"</p>
+            
+            <div class="grid-gallery">
+                <div class="gallery-item">
+                    <img src="exhibicion1.png" alt="BMX Personalizada DTOP BIKE">
+                    <div class="gallery-item-info">
+                        <h4>Restauración Completa BMX</h4>
+                        <p>Trabajo integral de pintura custom, protección de laca y renovación total de componentes.</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="exhibicion2.png" alt="BMX Custom Santiago de Cuba">
+                    <div class="gallery-item-info">
+                        <h4>Estilo 20" Personalizado</h4>
+                        <p>Diseño exclusivo adaptado a los gustos de cada cliente, logrando una bicicleta irrepetible.</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="exhibicion3.png" alt="Mecánica BMX DTOP">
+                    <div class="gallery-item-info">
+                        <h4>Optimización y Ajuste Mecánico</h4>
+                        <p>Armado e ingeniería desde cero para asegurar un manejo suave, resistente y altamente seguro.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="nosotros" class="about">
+        <div class="container">
+            <div class="about-content">
+                <h2>¿Por qué somos "El Único Superior"?</h2>
+                <p>En DTOP BIKE no operamos como un taller común de reparaciones; somos tu socio de confianza para crear un regalo memorable. Gestionamos de manera directa la logística de piezas de repuesto desde La Habana para optimizar costos sin sacrificar calidad, ofreciéndote un producto final premium, seguro y con un estilo imponente que destaca en todo Santiago de Cuba.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-socials">
+                <a href="https://www.facebook.com/DTOP.OFICIAL" target="_blank">Facebook</a>
+                <a href="https://wa.me/message/SICKLXDCJEUYC1" target="_blank">WhatsApp</a>
+            </div>
+            <p>&copy; 2026 DTOP BIKE. Santiago de Cuba. Todos los derechos reservados. "The One Top".</p>
+        </div>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo Oficial - DTOP BIKE | El Único Superior</title>
+    <link rel="icon" type="image/png" href="logo.png">
+    <style>
+        /* ESTILOS GENERALES - COHESIÓN CON LA PÁGINA PRINCIPAL */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #0d0d0d;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        /* HEADER / NAV CON MENÚ DE CATEGORÍAS */
+        header {
+            padding: 10px 0;
+            border-bottom: 1px solid #1a1a1a;
+            background-color: rgba(13, 13, 13, 0.95);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .btn-back {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 700;
+            color: #25d366;
+            transition: color 0.3s;
+        }
+
+        .btn-back:hover {
+            color: #ffffff;
+        }
+
+        .logo-img {
+            height: 55px; 
+            width: auto;
+            object-fit: contain;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 600;
+            color: #aaaaaa;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #ffffff;
+        }
+
+        /* ENCABEZADO DEL CATÁLOGO */
+        .catalog-hero {
+            padding: 100px 0 60px 0;
+            text-align: center;
+            background: radial-gradient(circle at center, #1a1a1a 0%, #0d0d0d 100%);
+            border-bottom: 1px solid #141414;
+        }
+
+        .catalog-hero h1 {
+            font-size: 46px;
+            font-weight: 900;
+            margin-bottom: 20px;
+            letter-spacing: -0.5px;
+            background: linear-gradient(180deg, #ffffff 0%, #aaaaaa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .catalog-hero p {
+            font-size: 18px;
+            color: #888888;
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        /* SECCIONES DEL CATÁLOGO */
+        .catalog-section {
+            padding: 90px 0;
+            border-bottom: 1px solid #141414;
+        }
+
+        .catalog-section:nth-of-type(even) {
+            background-color: #111111;
+        }
+
+        .section-header {
+            margin-bottom: 45px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            border-bottom: 2px solid #1a1a1a;
+            padding-bottom: 15px;
+        }
+
+        .section-title h2 {
+            font-size: 30px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .section-title p {
+            color: #777777;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        /* ETIQUETAS COMERCIALES */
+        .badge {
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 700;
+        }
+
+        .badge-premium {
+            background-color: rgba(255, 215, 0, 0.1);
+            color: #ffd700;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+        }
+
+        .badge-economy {
+            background-color: rgba(37, 211, 102, 0.1);
+            color: #25d366;
+            border: 1px solid rgba(37, 211, 102, 0.2);
+        }
+
+        /* REJILLA DE PRODUCTOS */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background-color: #0d0d0d;
+            border: 1px solid #1a1a1a;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .catalog-section:nth-of-type(even) .product-card {
+            background-color: #0d0d0d;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            border-color: #333333;
+        }
+
+        .product-img-container {
+            width: 100%;
+            height: 280px;
+            background-color: #111111;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            padding: 20px;
+        }
+
+        .product-img-container img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            transition: transform 0.3s;
+        }
+
+        .product-card:hover .product-img-container img {
+            transform: scale(1.05);
+        }
+
+        .product-info {
+            padding: 25px;
+        }
+
+        .product-info h3 {
+            font-size: 21px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .specs-list {
+            list-style: none;
+            margin-bottom: 25px;
+        }
+
+        .specs-list li {
+            font-size: 13.5px;
+            color: #aaaaaa;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .specs-list li::before {
+            content: "✓";
+            color: #25d366;
+            font-weight: bold;
+        }
+
+        .product-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #1a1a1a;
+            padding-top: 15px;
+        }
+
+        .status-text {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #666666;
+            font-weight: 600;
+        }
+
+        .btn-order {
+            background-color: #ffffff;
+            color: #0d0d0d;
+            padding: 10px 22px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: background-color 0.3s, transform 0.3s;
+        }
+
+        .btn-order:hover {
+            background-color: #25d366;
+            color: #ffffff;
+            transform: scale(1.03);
+        }
+
+        /* FOOTER */
+        footer {
+            padding: 40px 0;
+            background-color: #050505;
+            text-align: center;
+            border-top: 1px solid #111111;
+            font-size: 12px;
+            color: #444444;
+        }
+
+        /* RESPONSIVO */
+        @media (max-width: 768px) {
+            .catalog-hero h1 { font-size: 34px; }
+            .section-header { flex-direction: column; align-items: flex-start; gap: 15px; }
+            .nav-container { flex-direction: column; gap: 15px; text-align: center; }
+            .nav-links { gap: 15px; justify-content: center; }
+            .nav-links a { font-size: 11px; }
+            .product-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav-container">
+            <div class="logo-container">
+                <a href="index.html" class="btn-back">← Volver</a>
+                <img src="logo.png" alt="DTOP BIKE" class="logo-img">
+            </div>
+            <nav class="nav-links">
+                <a href="#originales">BMX Originales 20"</a>
+                <a href="#estilo">20" Estilo BMX</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="catalog-hero">
+        <div class="container">
+            <h1>Exhibición de Modelos</h1>
+            <p>Configuraciones exclusivas diseñadas a medida bajo el sello de "The One Top". Rendimiento y estilo garantizados para tus hijos.</p>
+        </div>
+    </section>
+
+    <section id="originales" class="catalog-section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-title">
+                    <h2>BMX Número 20 Originales</h2>
+                    <p>La máxima calidad y resistencia técnica disponible en DTOP BIKE</p>
+                </div>
+                <span class="badge badge-premium">Producto de Mayor Calidad</span>
+            </div>
+
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-img-container">
+                        <img src="bici1.png" alt="BMX Original Custom">
+                    </div>
+                    <div class="product-info">
+                        <h3>BMX Pro Custom 20"</h3>
+                        <ul class="specs-list">
+                            <li>Componentes de alta gama seleccionados para alta resistencia</li>
+                            <li>Geometría BMX legítima optimizada para maniobras y saltos</li>
+                            <li>Pintura premium exclusiva con triple capa de laca protectora</li>
+                            <li>Rodamientos tradicionales optimizados y ajustados con precisión</li>
+                        </ul>
+                        <div class="product-meta">
+                            <span class="status-text">Disponible bajo pedido</span>
+                            <a href="https://wa.me/message/SICKLXDCJEUYC1" class="btn-order" target="_blank">Consultar</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-img-container" style="height: auto; padding: 25px 15px; background-color: #111111; border-bottom: 1px solid #1a1a1a; display: block;">
+                        <p style="text-align: center; font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; color: #25d366; font-weight: 700; margin-bottom: 20px;">
+                            🛠️ Estándar de Ingeniería "The One Top"
+                        </p>
+                        
+                        <div style="display: table; width: 100%; table-layout: fixed; text-align: center;">
+                            <div style="display: table-cell; padding: 0 5px;">
+                                <span style="font-size: 26px; display: block; margin-bottom: 5px;">📐</span>
+                                <h4 style="font-size: 12px; font-weight: 700; color: #ffffff; text-transform: uppercase; letter-spacing: 0.5px;">Estructura</h4>
+                                <p style="font-size: 10.5px; color: #666666; line-height: 1.3; margin-top: 4px;">Armado simétrico desde cero</p>
+                            </div>
+                            
+                            <div style="display: table-cell; padding: 0 5px; border-left: 1px solid #1a1a1a; border-right: 1px solid #1a1a1a;">
+                                <span style="font-size: 26px; display: block; margin-bottom: 5px;">⚙️</span>
+                                <h4 style="font-size: 12px; font-weight: 700; color: #ffffff; text-transform: uppercase; letter-spacing: 0.5px;">Balines</h4>
+                                <p style="font-size: 10.5px; color: #666666; line-height: 1.3; margin-top: 4px;">Ajuste manual de precisión</p>
+                            </div>
+                            
+                            <div style="display: table-cell; padding: 0 5px;">
+                                <span style="font-size: 26px; display: block; margin-bottom: 5px;">🛡️</span>
+                                <h4 style="font-size: 12px; font-weight: 700; color: #ffffff; text-transform: uppercase; letter-spacing: 0.5px;">Seguridad</h4>
+                                <p style="font-size: 10.5px; color: #666666; line-height: 1.3; margin-top: 4px;">Control de fatiga testeado</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-info" style="padding-top: 20px;">
+                        <h3>BMX Pro Elite 20"</h3>
+                        <ul class="specs-list">
+                            <li><strong>Ingeniería Estructural Artesanal:</strong> Ensamblada componente a componente en nuestro taller, garantizando una alineación y rigidez perfectas.</li>
+                            <li><strong>Transmisión de Alta Calibración:</strong> Ajustada minuciosamente para ofrecer un pedaleo increíblemente suave, silencioso y eficiente.</li>
+                            <li><strong>Rodamientos Optimizados:</strong> Sistema de balines tradicionales montado con grasa de alta resistencia para un giro libre y mantenimiento simple.</li>
+                            <li><strong>Tranquilidad para Padres:</strong> Cuadro, horquilla y puntos críticos verificados rigurosamente para soportar un uso dinámico y exigente.</li>
+                        </ul>
+                        <div class="product-meta">
+                            <span class="status-text">Edición Limitada / Bajo Pedido</span>
+                            <a href="https://wa.me/message/SICKLXDCJEUYC1" class="btn-order" target="_blank">Consultar</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="estilo" class="catalog-section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-title">
+                    <h2>20" Estilo BMX</h2>
+                    <p>La línea más accesible de nuestra marca sin sacrificar el impacto visual</p>
+                </div>
+                <span class="badge badge-economy">Producto Más Económico</span>
+            </div>
+
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-img-container">
+                        <img src="bici2.png" alt="Bicicleta Estilo BMX 20 pulgadas">
+                    </div>
+                    <div class="product-info">
+                        <h3>Urbana Estilo BMX 20"</h3>
+                        <ul class="specs-list">
+                            <li>Estética deportiva imponente inspirada en el BMX profesional</li>
+                            <li>Diseño ideal para paseos diarios, traslados y uso recreativo</li>
+                            <li>Acabado visual impecable con el sello de laca protectora de DTOP</li>
+                            <li>La mejor relación calidad-precio para un regalo memorable</li>
+                        </ul>
+                        <div class="product-meta">
+                            <span class="status-text">Disponibilidad Inmediata</span>
+                            <a href="https://wa.me/message/SICKLXDCJEUYC1" class="btn-order" target="_blank">Consultar</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 DTOP BIKE. Catálogo Oficial. Santiago de Cuba. "The One Top".</p>
+        </div>
+    </footer>
+
+</body>
+</html>
